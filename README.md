@@ -4,6 +4,28 @@ A macOS-inspired **Dynamic Island** for Windows — a sleek, always-on-top HUD t
 
 ---
 
+## 📸 Screenshots
+
+### Idle — Charging Pill
+![Idle charging pill](screenshots/01-idle-charging.png)
+
+### Expanded — Quick Apps, Clock & Date
+![Expanded apps view](screenshots/02-expanded-apps.jpg)
+
+### Media Player — Spotify Controls
+![Media player](screenshots/03-media-player.jpg)
+
+### Music Controls & Progress Bar
+![Music controls](screenshots/04-music-controls.png)
+
+### Settings Window
+![Settings](screenshots/05-settings.png)
+
+### Island Size & Thickness Sliders
+![Size sliders](screenshots/06-size-sliders.png)
+
+---
+
 ## ✨ Features
 
 | Category | Highlights |

@@ -1,0 +1,21 @@
+# ── Node / Frontend ──────────────────────────────────────────────────────────
+node_modules/
+dist/
+.vite/
+.cache/
+
+# ── Rust / Tauri ─────────────────────────────────────────────────────────────
+src-tauri/target/
+src-tauri/gen/
+
+# ── OS / Editor ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.env
+.env.local
+.env.*.local
+
+# ── Compiled binary (source-of-truth is the Cargo build) ─────────────────────
+obsidian-island.exe

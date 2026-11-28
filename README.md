@@ -4,6 +4,59 @@ A macOS-inspired **Dynamic Island** for Windows — a sleek, always-on-top HUD t
 
 ---
 
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <b>Idle — Floating Capsule Pill</b><br/>
+      <img src="screenshots/01-idle-pill.png" alt="Idle pill"/>
+    </td>
+    <td align="center" width="50%">
+      <b>Idle — Now Playing (collapsed)</b><br/>
+      <img src="screenshots/02-idle-playing.png" alt="Idle playing"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2">
+      <b>Idle — Thin Hairline Strip</b><br/>
+      <img src="screenshots/03-idle-hairline.png" alt="Idle hairline strip"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <b>Media — Spotify with Synced Lyrics</b><br/>
+      <img src="screenshots/04-media-spotify.jpg" alt="Media Spotify"/>
+    </td>
+    <td align="center" width="50%">
+      <b>Apps — Quick Launch, Clock & Note</b><br/>
+      <img src="screenshots/05-apps-clock.jpg" alt="Apps view"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <b>System — Volume, Brightness, CPU & RAM</b><br/>
+      <img src="screenshots/06-system-hw.jpg" alt="System hardware"/>
+    </td>
+    <td align="center" width="50%">
+      <b>Timer — Pomodoro & Stopwatch</b><br/>
+      <img src="screenshots/07-timer.png" alt="Timer"/>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <b>Drop Shelf — Drag, Paste & Clipboard</b><br/>
+      <img src="screenshots/08-drop-clipboard.jpg" alt="Drop shelf"/>
+    </td>
+    <td align="center" width="50%">
+      <b>Settings — Position, Docking & Companions</b><br/>
+      <img src="screenshots/09-settings.jpg" alt="Settings"/>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## ✨ Features
 
 | Category | Highlights |

@@ -5,6 +5,7 @@ import {
   AlertCircle,
   CheckCircle2,
   ClipboardList,
+  ExternalLink,
   Info,
   LayoutGrid,
   Monitor,
@@ -121,6 +122,13 @@ export const SettingsWindow: React.FC = () => {
   const [newLabel, setNewLabel] = useState("");
   const [newTarget, setNewTarget] = useState("");
   const [hoveredPet, setHoveredPet] = useState<CompanionKind | null>(null);
+  const [creatorSig, setCreatorSig] = useState<{
+    author: string;
+    handle: string;
+    repo: string;
+    fingerprint: string;
+    verified: boolean;
+  } | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -128,6 +136,15 @@ export const SettingsWindow: React.FC = () => {
     void invoke<boolean>("get_autostart").then(setAutostartState).catch(() => {});
     void invoke<boolean>("get_notifications_available")
       .then(setNotifAvailable)
+      .catch(() => {});
+    void invoke<{
+      author: string;
+      handle: string;
+      repo: string;
+      fingerprint: string;
+      verified: boolean;
+    }>("get_creator_signature")
+      .then(setCreatorSig)
       .catch(() => {});
     void invoke<boolean>("get_osd_hide_blocked")
       .then(setOsdBlocked)
@@ -1315,6 +1332,73 @@ export const SettingsWindow: React.FC = () => {
                       <AlertCircle className="w-3.5 h-3.5" /> Hardware HUD active (Toast mirroring restricted for unpackaged exe)
                     </span>
                   )}
+                </div>
+                <div className="flex items-center justify-between pt-1 border-t border-white/10">
+                  <span className="text-white/65">Created By</span>
+                  <span className="flex items-center gap-1.5 text-white font-medium">
+                    {creatorSig?.author || "Shivansh Rai"}
+                    <span className="text-white/45 font-normal">
+                      ({creatorSig?.handle || "@Shivanshrai01"})
+                    </span>
+                    {creatorSig?.verified && (
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300" />
+                    )}
+                  </span>
+                </div>
+                {creatorSig?.fingerprint && (
+                  <div className="flex items-center justify-between">
+                    <span className="text-white/65">Binary Seal</span>
+                    <span className="font-mono-num text-[11px] text-emerald-300/90 bg-emerald-500/10 border border-emerald-400/20 px-2 py-0.5 rounded">
+                      {creatorSig.fingerprint}
+                    </span>
+                  </div>
+                )}
+                <div className="flex items-center justify-between pt-2 border-t border-white/10">
+                  <span className="text-white/65">Creator Profiles</span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void invoke("open_target", {
+                          target: "https://www.linkedin.com/in/shivansh-rai01",
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#0A66C2]/20 hover:bg-[#0A66C2]/35 border border-[#0A66C2]/40 text-sky-200 text-[11px] font-medium cursor-pointer transition"
+                      title="Open LinkedIn Profile"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className="w-3.5 h-3.5 text-[#38bdf8]"
+                        aria-hidden="true"
+                      >
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                      </svg>
+                      LinkedIn
+                      <ExternalLink className="w-3 h-3 opacity-60" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void invoke("open_target", {
+                          target: "https://github.com/Shivanshrai01",
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/18 border border-white/15 text-white text-[11px] font-medium cursor-pointer transition"
+                      title="Open GitHub Profile"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className="w-3.5 h-3.5"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.79-.25.79-.55 0-.27-.01-1.18-.02-2.14-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                      </svg>
+                      GitHub
+                      <ExternalLink className="w-3 h-3 opacity-60" />
+                    </button>
+                  </div>
                 </div>
               </div>
             </>

@@ -2,7 +2,7 @@
 name = "obsidian-island"
 version = "0.1.0"
 description = "Premium Windows Dynamic Island & Notch"
-authors = ["Shivam"]
+authors = ["Shivansh Rai"]
 edition = "2021"
 
 [lib]

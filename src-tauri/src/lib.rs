@@ -2,6 +2,7 @@ mod clipboard;
 mod files;
 mod media;
 mod qr;
+mod signature;
 mod system;
 
 use serde::Serialize;
@@ -1073,6 +1074,7 @@ pub fn run() {
             clipboard::stash_clipboard_entry,
             clipboard::delete_clipboard_item,
             clipboard::clear_clipboard_history,
+            signature::get_creator_signature,
         ])
         .run(tauri::generate_context!())
         .expect("error while running Obsidian Island");

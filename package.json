@@ -2,6 +2,7 @@
   "name": "obsidian-island",
   "private": true,
   "version": "0.1.0",
+  "author": "Shivansh Rai",
   "type": "module",
   "scripts": {
     "dev": "vite",

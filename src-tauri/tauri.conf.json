@@ -36,6 +36,8 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "publisher": "Shivansh Rai",
+    "copyright": "Copyright © 2026 Shivansh Rai. All rights reserved.",
     "icon": [
       "icons/icon.png",
       "icons/icon.ico"
